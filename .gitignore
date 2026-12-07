@@ -1,0 +1,9 @@
+# Never commit audio, model weights or work files.
+.venv/
+__pycache__/
+out/
+magenta_home/
+*.wav
+*.opus
+*.npy
+*.safetensors
