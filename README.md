@@ -73,7 +73,7 @@ uv run python -m aula_ost.build out           # out/library/: the stems, manifes
 uv run python -m aula_ost.demo out 0 1 2 3    # out/demo/: a demo mix of one bed, for listening
 ```
 
-Use `JAX_PLATFORMS=cpu` to run on the CPU when a GPU is there. The same machine and backend give the same bytes for the same seed. Another GPU or the CPU can give other bytes: the release is the record.
+Use `JAX_PLATFORMS=cpu` to run on the CPU when a GPU is there. Two runs of the same seed give the same music, but not always the same bytes: on an RTX 2070, two runs differed by at most 1 step of a 16-bit sample (more than 80 dB down). Another GPU or the CPU can differ more. The release is the record, so aula pins the files of the release, not the generator.
 
 ## Publish a release
 
