@@ -43,8 +43,8 @@ Each release has `manifest.json`:
   "instruments": [
     {
       "name": "pulse",
-      "gainDb": -20,
-      "duckDb": -18,
+      "gainDb": -10,
+      "duckDb": -15,
       "prompt": "…",
       "takes": [{ "path": "pulse-0.wav", "bytes": 1720364, "sha256": "…" }]
     }

@@ -84,8 +84,8 @@ INSTRUMENTS = [
         "plan": plan_pulse,
         "takes": 4,
         "seed_base": 1000,
-        "gain_db": -20.0,
-        "duck_db": -18.0,
+        "gain_db": -10.0,
+        "duck_db": -15.0,
     },
     {
         "name": "piano",
@@ -93,8 +93,8 @@ INSTRUMENTS = [
         "plan": plan_piano,
         "takes": 4,
         "seed_base": 2000,
-        "gain_db": -17.0,
-        "duck_db": -18.0,
+        "gain_db": -7.0,
+        "duck_db": -15.0,
     },
     {
         "name": "pad",
@@ -102,7 +102,7 @@ INSTRUMENTS = [
         "plan": plan_pad,
         "takes": 4,
         "seed_base": 3000,
-        "gain_db": -20.0,
+        "gain_db": -12.0,
         "duck_db": -12.0,
     },
     {
@@ -111,7 +111,7 @@ INSTRUMENTS = [
         "plan": plan_bass,
         "takes": 4,
         "seed_base": 4000,
-        "gain_db": -22.0,
+        "gain_db": -12.0,
         "duck_db": -12.0,
     },
 ]
