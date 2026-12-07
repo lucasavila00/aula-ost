@@ -55,7 +55,8 @@ Each release has `manifest.json`:
 ```
 
 - `instruments` is in the order that aula uses to pick the takes.
-- `gainDb` is the level of the instrument in the pauses. `duckDb` is the change under the speech of a paragraph. aula uses them as they are.
+- `gainDb` is the level of the instrument relative to the others. aula adds it to the level of each stem.
+- `duckDb` is a change under the speech of a paragraph. Since aula#785, aula does not use it: the engine has one level and one duck for every bed (`crates/aula-engine/src/music.rs` in aula). `aula_ost.demo` still uses it.
 - `SHA256SUMS` has the SHA-256 of each file of the release.
 
 ## Make the library

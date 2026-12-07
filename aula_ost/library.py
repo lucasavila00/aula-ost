@@ -11,8 +11,8 @@ instrument plays together:
 - The chords go to the model as its notes input (a 128-pitch piano roll at 25 frames a second),
   with an onset on the first frame of each note. Drums are off.
 
-The levels (`gain_db`, `duck_db`) go into the manifest. aula uses them as they are: `gain_db` in
-the pauses, and `duck_db` more under the speech of a paragraph.
+The levels (`gain_db`, `duck_db`) go into the manifest. aula adds `gain_db` to the level of each
+stem. Since aula#785, aula does not use `duck_db`: its engine has one duck for every bed.
 """
 
 VERSION = "0.1.0"
