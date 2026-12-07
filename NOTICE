@@ -1,0 +1,13 @@
+aula-ost
+Copyright 2026 Lucas de Avila Martins
+
+The code of this repository is licensed under the Apache License, Version 2.0 (LICENSE).
+
+The stems in the releases of this repository were made with Magenta RealTime 2
+(https://huggingface.co/google/magenta-realtime-2), by Google LLC and Google DeepMind.
+The Magenta RealTime 2 code is licensed under Apache 2.0, and its model weights under
+Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/legalcode). Google claims no rights in the
+outputs that a user generates with Magenta RealTime 2.
+
+Credit for the music: "Music made with Magenta RealTime 2 (Google)".
