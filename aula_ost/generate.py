@@ -4,7 +4,7 @@ Usage: python -m aula_ost.generate OUT [INSTRUMENT ...]
 
 For each instrument and each take, it writes OUT/raw/<instrument>-<take>.npy: 19 bars of 48 kHz
 stereo float32. The model files must be in $MAGENTA_HOME (README.md). The same machine and the
-same backend give the same bytes for the same seed.
+same backend give the same music for the same seed, but the bytes can differ by a small step.
 """
 import hashlib
 import os
