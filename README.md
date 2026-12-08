@@ -86,7 +86,8 @@ Use `JAX_PLATFORMS=cpu` to run on the CPU when a GPU is there. Two runs of the s
    gh release create v0.1.0 --target main out/library/*.wav out/library/manifest.json out/library/SHA256SUMS
    ```
 
-4. In aula, set the new release and the values of `manifest.json` in `MUSIC_LIBRARY` (`packages/aula-narration/src/music.ts`). The bed of a seed can change with a new library.
+4. Add each new stem to `stems/files.json` (name, URL, bytes, SHA-256). Keep the old entries. After the merge, the Pages workflow serves each stem at `https://lucasavila00.github.io/aula-ost/stems/<sha256>/<file>`, with `LICENSE` and `NOTICE` in `stems/`. aula loads the stems from there.
+5. In aula, set the new release and the values of `manifest.json` in `MUSIC_LIBRARY` (`packages/aula-narration/src/music.ts`). The bed of a seed can change with a new library.
 
 Never commit audio or model files to git.
 
