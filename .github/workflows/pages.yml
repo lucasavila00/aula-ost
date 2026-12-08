@@ -1,0 +1,59 @@
+# The music stems for aula on GitHub Pages: https://lucasavila00.github.io/aula-ost/stems/
+# stems/files.json pins each stem of a release: its name, source URL, bytes and SHA-256. The job
+# downloads each file and checks it. A wrong file stops the deploy. No audio is in git.
+# A stem is served at stems/<sha256>/<file>, with LICENSE and NOTICE in stems/. A URL never
+# changes: keep each file that a published aula version pins.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "stems/**"
+      - "NOTICE"
+      - "LICENSE"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download and check the pinned stems
+        run: |
+          set -euo pipefail
+          count=$(jq length stems/files.json)
+          for i in $(seq 0 $((count - 1))); do
+            file=$(jq -r ".[$i].file" stems/files.json)
+            url=$(jq -r ".[$i].url" stems/files.json)
+            bytes=$(jq -r ".[$i].bytes" stems/files.json)
+            sha=$(jq -r ".[$i].sha256" stems/files.json)
+            dir="_site/stems/$sha"
+            mkdir -p "$dir"
+            curl -fsSL --retry 3 -o "$dir/$file" "$url"
+            test "$(stat -c %s "$dir/$file")" = "$bytes" || { echo "::error::$file has the wrong size"; exit 1; }
+            echo "$sha  $dir/$file" | sha256sum --check --strict
+          done
+          cp LICENSE NOTICE _site/stems/
+
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
