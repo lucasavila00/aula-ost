@@ -12,8 +12,9 @@ It reads OUT/raw/ and writes OUT/library/:
 
 The levels: in track 0, all takes of one instrument have the same RMS level, and the loudest
 peak of them is -3 dBFS. In the other tracks, the takes of an instrument have the RMS level of
-the instrument in track 0, or less if the loudest peak would pass -3 dBFS. So every track plays
-at the level of track 0.
+the instrument in track 0, or less if the loudest peak would pass -3 dBFS. A take with sharper
+peaks than track 0 is then quieter in its file: the `gainDb` of the instrument in the track (the
+manifest) has the difference added, so every track plays at the RMS level of track 0.
 
 Track 0 is the library of v0.1.0. With no raw take of track 0 in OUT/raw/, it keeps the stems of
 track 0 that are in OUT/library/ (the stems of v0.1.0, downloaded) as they are.
@@ -78,6 +79,7 @@ def main():
         for inst in lib.INSTRUMENTS:
             names = [lib.stem_name(track, inst, take) for take in range(inst["takes"])]
             raws = [os.path.join(root, "raw", f"{name}.npy") for name in names]
+            makeup = 0.0  # dB under the RMS level of track 0
             if first and not os.path.exists(raws[0]):
                 # Keep the stems of v0.1.0.
                 files = []
@@ -94,6 +96,7 @@ def main():
                 if first:
                     reference[inst["name"]] = level
                 else:
+                    makeup = max(0.0, 20 * np.log10(reference[inst["name"]] / level))
                     level = min(level, reference[inst["name"]])
                 files = []
                 for x in loops:
@@ -109,7 +112,12 @@ def main():
                 sums.append(f"{sha}  {path}")
                 print(f"{path}: RMS {20 * np.log10(rms(wav_samples(data))):.2f} dBFS, "
                       f"peak {20 * np.log10(np.abs(wav_samples(data)).max()):.2f} dBFS", flush=True)
-            instruments.append({"name": inst["name"], "prompt": track["prompts"][inst["name"]], "takes": takes})
+            instruments.append({
+                "name": inst["name"],
+                "gainDb": round(inst["gain_db"] + makeup, 2),
+                "prompt": track["prompts"][inst["name"]],
+                "takes": takes,
+            })
         tracks.append({
             "name": track["name"],
             "key": track["key"],

@@ -12,9 +12,9 @@ The tracks of v0.2.0:
 
 | Track | Key and chords | Tempo | Loop | Files |
 | --- | --- | --- | --- | --- |
-| 0 `d-major` | D major, I–V–vi–IV (D, A, Bm, G) | 107.14 BPM: an eighth note is 7 codec frames (0.28 s) | 16 bars, 35.84 s, 860,160 samples | `pulse-0.wav` … (the stems of v0.1.0, unchanged) |
-| 1 `e-minor` | E minor, i–VI–III–VII (Em, C, G, D) | 93.75 BPM: an eighth note is 8 codec frames (0.32 s) | 16 bars, 40.96 s, 983,040 samples | `e-minor-pulse-0.wav` … |
-| 2 `f-major` | F major, I–vi–IV–V (F, Dm, Bb, C) | 125 BPM: an eighth note is 6 codec frames (0.24 s) | 16 bars, 30.72 s, 737,280 samples | `f-major-pulse-0.wav` … |
+| 0 `major-107` | D major, I–V–vi–IV (D, A, Bm, G) | 107.14 BPM: an eighth note is 7 codec frames (0.28 s) | 16 bars, 35.84 s, 860,160 samples | `pulse-0.wav` … (the stems of v0.1.0, unchanged) |
+| 1 `minor-94` | E minor, i–VI–III–VII (Em, C, G, D) | 93.75 BPM: an eighth note is 8 codec frames (0.32 s) | 16 bars, 40.96 s, 983,040 samples | `minor-94-pulse-0.wav` … |
+| 2 `major-125` | F major, I–vi–IV–V (F, Dm, Bb, C) | 125 BPM: an eighth note is 6 codec frames (0.24 s) | 16 bars, 30.72 s, 737,280 samples | `major-125-pulse-0.wav` … |
 
 The tempo of a track is a whole number of codec frames (40 ms) for each eighth note, so the notes fall on frames: 90 and 120 BPM are not possible, 93.75 and 125 are the nearest.
 
@@ -32,7 +32,7 @@ The tempo of a track is a whole number of codec frames (40 ms) for each eighth n
 1. The prompt of the instrument goes to MusicCoCa, the style model of Magenta RealTime 2.
 2. The notes of each bar go to the model as its notes input: a 128-pitch piano roll at 25 frames a second, with an onset on the first frame of each note. So every take has the same chords on the same frames. Drums are off.
 3. Each take has its own sampling seed. The model makes 19 bars: 2 bars of lead-in, the 16 bars of the loop, and 1 bar of tail.
-4. `build` averages the two channels, resamples to 24 kHz, and cuts the loop. The first 0.5 s of the loop is an equal-power crossfade with the tail, so the loop has no seam. All takes of one instrument get the same RMS level: in track 0, the loudest of them peaks at -3 dBFS; in the other tracks, they get the level of track 0, or less if the loudest would peak over -3 dBFS.
+4. `build` averages the two channels, resamples to 24 kHz, and cuts the loop. The first 0.5 s of the loop is an equal-power crossfade with the tail, so the loop has no seam. All takes of one instrument get the same RMS level: in track 0, the loudest of them peaks at -3 dBFS; in the other tracks, they get the level of track 0, or less if the loudest would peak over -3 dBFS. Then the `gainDb` of the instrument in the track has the difference added, so the track plays at the level of track 0.
 
 ## The manifest
 
@@ -46,7 +46,7 @@ Each release has `manifest.json`:
   "instruments": [{ "name": "pulse", "gainDb": -10, "duckDb": -15 }],
   "tracks": [
     {
-      "name": "d-major",
+      "name": "major-107",
       "key": "D major",
       "bpm": 107.14,
       "chords": ["D", "A", "Bm", "G"],
@@ -55,6 +55,7 @@ Each release has `manifest.json`:
       "instruments": [
         {
           "name": "pulse",
+          "gainDb": -10,
           "prompt": "…",
           "takes": [{ "path": "pulse-0.wav", "bytes": 1720364, "sha256": "…" }]
         }
@@ -67,7 +68,7 @@ Each release has `manifest.json`:
 ```
 
 - `instruments` is in the order that aula uses to pick the takes. The `instruments` of each track are in the same order.
-- `gainDb` is the level of the instrument relative to the others. aula adds it to the level of each stem.
+- `gainDb` is the level of the instrument relative to the others. aula adds it to the level of each stem. The `gainDb` of an instrument in a track is the same, plus the dB that its stems are under the RMS level of track 0 (`build`): its stems have sharper peaks, and are quieter in their files to keep their peaks at -3 dBFS.
 - `duckDb` is a change under the speech of a paragraph. Since aula#785, aula does not use it: the engine has one level and one duck for every bed (`crates/aula-engine/src/music.rs` in aula). `aula_ost.demo` still uses it.
 - `SHA256SUMS` has the SHA-256 of each file of the release.
 
@@ -81,9 +82,9 @@ export MAGENTA_HOME="$PWD/magenta_home"
 uv run mrt models init           # MusicCoCa and SpectroStream
 uv run mrt checkpoints download mrt2_small
 
-uv run python -m aula_ost.generate out e-minor f-major   # out/raw/<file>.npy (no track named: all)
+uv run python -m aula_ost.generate out minor-94 major-125   # out/raw/<file>.npy (no track named: all)
 uv run python -m aula_ost.build out           # out/library/: the stems, manifest.json, SHA256SUMS
-uv run python -m aula_ost.demo out e-minor 0 1 2 3   # out/demo/: a demo mix of one bed, for listening
+uv run python -m aula_ost.demo out minor-94 0 1 2 3   # out/demo/: a demo mix of one bed, for listening
 ```
 
 `generate` with the names of tracks makes only their takes. With no raw take of track 0, `build` keeps the stems of track 0 that are in `out/library/`: put the stems of v0.1.0 there first (from `https://aula.lucasavila.com/aula-ost/stems/<sha256>/<file>`, with the SHA-256 of `stems/files.json`).

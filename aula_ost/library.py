@@ -35,11 +35,12 @@ SEAM_SECONDS = 0.5
 ARPEGGIO = [0, 1, 2, 1, 3, 2, 1, 2]
 
 # The tracks. `chords` has the MIDI notes of each chord: bass (root and fifth), pad, piano,
-# arpeggio. `prompts` has the prompt of each instrument. Each take of a track has its own
+# arpeggio. The piano of `major-125` is above 380 Hz (G4 and up): with C4 and F4 in it, the band
+# of 315 Hz was too loud under aula's narration (aula's music-level test). `prompts` has the prompt of each instrument. Each take of a track has its own
 # sampling seed: the instrument's `seed_base`, plus `seed_offset` of the track, plus the take.
 TRACKS = [
     {
-        "name": "d-major",
+        "name": "major-107",
         "key": "D major",
         "eighth": 7,  # 107.14 BPM
         "progression": ["D", "A", "Bm", "G"],  # I-V-vi-IV
@@ -58,7 +59,7 @@ TRACKS = [
         "seed_offset": 0,
     },
     {
-        "name": "e-minor",
+        "name": "minor-94",
         "key": "E minor",
         "eighth": 8,  # 93.75 BPM
         "progression": ["Em", "C", "G", "D"],  # i-VI-III-VII
@@ -77,15 +78,15 @@ TRACKS = [
         "seed_offset": 100,
     },
     {
-        "name": "f-major",
+        "name": "major-125",
         "key": "F major",
         "eighth": 6,  # 125 BPM
         "progression": ["F", "Dm", "Bb", "C"],  # I-vi-IV-V
         "chords": {
-            "F": {"bass": [41, 48], "pad": [53, 57, 60, 65, 67], "piano": [60, 65, 69, 72], "arp": [72, 77, 81, 84]},
-            "Dm": {"bass": [38, 45], "pad": [50, 53, 57, 62, 64], "piano": [62, 65, 69, 74], "arp": [74, 77, 81, 86]},
-            "Bb": {"bass": [46, 53], "pad": [50, 53, 58, 62, 65], "piano": [62, 65, 70, 74], "arp": [74, 77, 82, 86]},
-            "C": {"bass": [36, 43], "pad": [52, 55, 60, 64, 67], "piano": [60, 64, 67, 72], "arp": [72, 76, 79, 84]},
+            "F": {"bass": [41, 48], "pad": [53, 57, 60, 65, 67], "piano": [69, 72, 77, 81], "arp": [72, 77, 81, 84]},
+            "Dm": {"bass": [38, 45], "pad": [50, 53, 57, 62, 64], "piano": [69, 74, 77, 81], "arp": [74, 77, 81, 86]},
+            "Bb": {"bass": [46, 53], "pad": [50, 53, 58, 62, 65], "piano": [70, 74, 77, 82], "arp": [74, 77, 82, 86]},
+            "C": {"bass": [36, 43], "pad": [52, 55, 60, 64, 67], "piano": [67, 72, 76, 79], "arp": [72, 76, 79, 84]},
         },
         "prompts": {
             "pulse": "light plucked piano arpeggio, steady eighth notes, bright, lively, optimistic, thin",
